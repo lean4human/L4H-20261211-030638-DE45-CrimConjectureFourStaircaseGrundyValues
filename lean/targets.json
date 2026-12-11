@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030638-DE45-CrimConjectureFourStaircaseGrundyValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $S_n=[n,n-1,\\ldots,1]$. The conjecture asserts that the normal-play Sprague–Grundy value of $S_n$ in CRIM is\n$$\n\\operatorname{SG}(S_n)=\n\\begin{cases}\n0, & n\\equiv 0\\pmod{2},\\\\\n1, & n\\in\\{1,3,5\\},\\\\\n2, & n\\equiv 1\\pmod{2},\\ n\\ge 7.\n\\end{cases}\n$$",
+          "title": "Sprague–Grundy values of CRIM staircases (Conjecture 4)",
+          "value": "Determine the exact normal-play Sprague–Grundy value for every staircase partition, including the two different positive values proposed for odd staircases."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $S_n=[n,n-1,\\ldots,1]$。猜想断言，$S_n$ 在 CRIM 正常玩法下的 Sprague–Grundy 值满足\n$$\n\\operatorname{SG}(S_n)=\n\\begin{cases}\n0, & n\\equiv 0\\pmod{2},\\\\\n1, & n\\in\\{1,3,5\\},\\\\\n2, & n\\equiv 1\\pmod{2},\\ n\\ge 7.\n\\end{cases}\n$$",
+          "title": "CRIM 阶梯分拆的 Sprague–Grundy 值（猜想 4）",
+          "value": "确定每个阶梯分拆在正常玩法下的精确 Sprague–Grundy 值，包括猜想为奇阶梯给出的两种不同正值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ina Bašić",
+          "Eric Gottlieb",
+          "Matjaž Krnc"
+        ],
+        "locator": "Conjecture 4 in Section 5, on printed page 18 of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Ina Bašić, Eric Gottlieb, and Matjaž Krnc posed the staircase formula in Conjecture 4. Their Proposition 15 establishes exactly which staircases have value zero, and their Theorem 21 gives the one-cell value.",
+        "revision": "cdd1d38cd537df662fb79f547a8c303029a69570",
+        "sha256": "4dbb0714974debe3259311a957fb6bb6f9110d1c3c23f05a43311eeafec4507d"
+      },
+      "state": "preparing",
+      "target_digest": "a1839d449a4c2587bdeb3f6e4a7dbe85691785647e91f56d56fec1f161093feb"
+    }
+  }
 }
