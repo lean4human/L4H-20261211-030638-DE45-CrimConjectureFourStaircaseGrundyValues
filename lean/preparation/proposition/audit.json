@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to one the list is the single part one. The empty position is included through the game definition and is outside the conjecture domain.",
+      "clause": "positive-staircase",
+      "conclusion": "There is one equality of normal-play Sprague–Grundy values for each such staircase, with the expected value determined by the three branches.",
+      "definitions": "The indices run from zero through n minus one. Subtraction from n yields exactly the parts n down through one in the given order.",
+      "dependencies": "The construction uses natural number subtraction and list range. No extra bounds, game positions or external hypotheses enter the universal statement.",
+      "hypotheses": "Section 2.2 on printed page 5 sets the lower bound at one. The staircase list then consists of strictly decreasing positive parts.",
+      "nonvacuity": "For every positive n the list exists by taking this range, and the hypothesis is satisfied for arbitrary positive stages.",
+      "quantifiers": "The statement quantifies over every positive integer n. Lean quantifies over all natural numbers and requires n to be at least one.",
+      "scope_and_credit": "Bašić, Gottlieb and Krnc define this family in Section 2.2 and state the exact-value conjecture separately in Section 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has no row or column index. A one-cell partition has two indexed moves with the same empty successor, whose multiplicity has no effect on the mex.",
+      "clause": "partition-moves",
+      "conclusion": "Deleting one list entry removes exactly one row. Reducing the widths of all rows that contain the selected column agrees with deleting that column by conjugation.",
+      "definitions": "The list records row widths in decreasing order with equality allowed. A column j contains one cell in every row of width greater than the zero-based index j.",
+      "dependencies": "Section 2.1 supplies the partition and conjugate conventions. The opening paragraph of Section 3 permits any row or column deletion.",
+      "hypotheses": "Starting widths are positive and weakly decreasing. Dropping a row preserves this property. The column step applies an order-preserving decrement across widths and discards zeros.",
+      "nonvacuity": "At any nonempty partition the first row and first column both exist. Every index used represents a genuine deletion of at least one cell.",
+      "quantifiers": "Every existing row index and every existing column index is enumerated at each reachable partition.",
+      "scope_and_credit": "The move rule is the definition of CRIM from the three original authors. The list implementation expresses the source definition on all reachable partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the successor list is empty, zero is the first missing integer. At a nonempty position with sufficient fuel the candidate search always finds a value.",
+      "clause": "normal-play-mex",
+      "conclusion": "Induction on fuel shows the evaluator gives the source game value on all partitions whose cell count is within fuel. Ascending first absence yields the least excluded value.",
+      "definitions": "With enough fuel the value is the ordinary normal-play mex of the successor values. A list of m values cannot contain every integer from zero through m.",
+      "dependencies": "Section 2.3 uses ordinary Sprague–Grundy values for normal play and defines mex. The CRIM moves are the only dependencies of the recurrence.",
+      "hypotheses": "Each move removes at least one cell, so a fuel bound at least as large as the current cell count remains sufficient for all children when decremented.",
+      "nonvacuity": "The root fuel is the sum of the staircase widths, so all legal paths are covered. Duplicate successor values leave membership and the resulting mex unchanged.",
+      "quantifiers": "The recursion applies to every reached position and takes the values of all immediate legal successors at the preceding fuel level.",
+      "scope_and_credit": "The numerical invariant is the normal-play Sprague–Grundy value used by the authors in Conjecture 4. The misère component plays no role in the equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive-index staircase has at least one cell. Its play may reach the empty list by legal moves, and the evaluator supplies the terminal value there.",
+      "clause": "empty-position",
+      "conclusion": "The zero-fuel base gives zero and at positive fuel the mex rule for the empty move list gives zero again.",
+      "definitions": "The empty list represents the partition with no cells. There are no legal moves and its successor-value collection is empty.",
+      "dependencies": "Normal play and the ordinary Grundy value of the terminal position are described in Section 2.3 and in the proof of Theorem 17.",
+      "hypotheses": "Under the cell-count bound, zero fuel forces the sum of the positive parts to be zero, so the position is the empty list.",
+      "nonvacuity": "The empty position is reached in one move from the single-cell staircase, so the base value is used by a position in the conjecture.",
+      "quantifiers": "At any fuel level the evaluation at the empty partition gives zero, as required for the single terminal partition.",
+      "scope_and_credit": "The terminal value belongs to the game definition. The conjecture asks for the values of the separately defined positive staircases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least index selected by this branch is two. The even number zero belongs to the terminal definition and lies outside the staircase domain.",
+      "clause": "even-branch",
+      "conclusion": "The first conditional branch gives zero, exactly the even-case value asserted in Conjecture 4.",
+      "definitions": "For a natural number, remainder zero on division by two expresses the congruence to zero modulo two in the display.",
+      "dependencies": "The equality uses the game defined by deletion and mex. Proposition 15 and the normal-play zero-value criterion cover this even branch.",
+      "hypotheses": "The positivity assumption is already imposed outside the conditional. Within this branch the sole extra condition is even parity.",
+      "nonvacuity": "Every positive even n belongs to this branch, and n equal to two provides its first concrete case.",
+      "quantifiers": "For each positive n with even parity, including every positive even n with arbitrarily many parts, the equality gives zero.",
+      "scope_and_credit": "The original authors already characterize the zero-valued staircases in Proposition 15 and include the zero branch in their exact-value conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the target predicts one for the single cell. The largest index in the branch is five, followed by the next odd index seven.",
+      "clause": "small-odd-branch",
+      "conclusion": "The disjunction selects value one for precisely those three odd indices, as stated in the second branch of Conjecture 4.",
+      "definitions": "The natural-number disjunction expresses membership in exactly the finite set displayed in the second branch.",
+      "dependencies": "Theorem 21 at one row and one column gives the Conway pair whose first component is one. This fact addresses the first listed index.",
+      "hypotheses": "Each listed index is positive and odd, so it passes the domain hypothesis and falls through the even branch.",
+      "nonvacuity": "The three enumerated indices are distinct admissible staircase indices, so the second branch is reachable at each of them.",
+      "quantifiers": "The equality assigns one to each of the three individual indices one, three and five.",
+      "scope_and_credit": "The authors include all three indices in Conjecture 4. Their theorem on rectangles supplies the one-cell value in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Seven is the first index in this branch. The index five belongs to the preceding branch and all larger even indices still belong to the first branch.",
+      "clause": "large-odd-branch",
+      "conclusion": "The final branch gives the value two. The paragraph introducing the conjecture and its first two branches identify the same left-hand side for the final branch.",
+      "definitions": "Failure of the parity test means the remainder modulo two is one. The displayed Sprague–Grundy function is the same function in all three branches.",
+      "dependencies": "Section 2.2 supplies the positive domain and page 18 supplies the bound and parity. The equality also uses the same move and mex definitions throughout.",
+      "hypotheses": "After excluding even numbers and the odd indices one, three and five, positivity leaves exactly the odd numbers at least seven.",
+      "nonvacuity": "All indices of the form seven plus a nonnegative even increment are admissible, so this branch contains an unbounded family.",
+      "quantifiers": "The final branch quantifies over all odd natural numbers at least seven, with the universal quantifier retained in Lean.",
+      "scope_and_credit": "The paper prints the staircase symbol alone before equals two. The introductory sentence and the preceding clauses support restoring the Sprague–Grundy function in the frozen statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cca6319242b82b9d3993825b36153fbdd1e52110862d1270a6bc58ad8535719b",
+  "repository": "lean4human/L4H-20261211-030638-DE45-CrimConjectureFourStaircaseGrundyValues",
+  "reviewer_operation": "site-review-TVZT3niUy-JQRymk0g1IirpwSZZI4WOdR3vBIJdhd30",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The PDF on printed page 18 explicitly lists the three conjectured Sprague–Grundy values for staircases, using the positive domain defined on page 5. The preceding sentence and the first two branches identify the omitted function name in the final printed branch. The frozen statement preserves all three cases and the Lean conditions partition the entire stated domain. The partition definition, legal moves and ordinary mex recursion account for the full game value, with a strictly decreasing cell count establishing sufficient fuel. The source credits the three authors of the conjecture and the partial results preserved in the stored citations.",
+  "source_digest": "4dbb0714974debe3259311a957fb6bb6f9110d1c3c23f05a43311eeafec4507d",
+  "target_id": "proposition"
+}
