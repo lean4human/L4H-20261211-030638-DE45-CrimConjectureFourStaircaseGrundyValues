@@ -24,6 +24,30 @@
           "value": "确定每个阶梯分拆在正常玩法下的精确 Sprague–Grundy 值，包括猜想为奇阶梯给出的两种不同正值。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-cell staircase falls in the value-one branch, the least even index is two, and the final odd branch begins at seven. The empty partition is assigned zero by the game definition.",
+        "correspondence": {
+          "conclusion": "The value is zero at every even index, one at indices one, three and five, and two at every odd index at least seven.",
+          "correspondence": "The Lean program builds the source staircase, lists the two types of legal moves and computes the least missing successor value with sufficient fuel. Its two nested tests give the three cases of the source formula.",
+          "definitions": "The positions are integer partitions. The rules delete a single row or column, and the normal-play value is the least excluded nonnegative integer among the values of legal successors.",
+          "hypotheses": "The staircase index is an arbitrary positive integer. The game starts with exactly the associated staircase and uses normal play.",
+          "reviewer": "site-review-TVZT3niUy-JQRymk0g1IirpwSZZI4WOdR3vBIJdhd30",
+          "scope": "The complete claim concerns ordinary staircases singled out in Conjecture 4. The prose introducing the conjecture establishes that the final branch also specifies a Sprague–Grundy value.",
+          "source_statement": "Conjecture 4 in Section 5, printed page 18 of arXiv version one, predicts the normal-play Sprague–Grundy values of the staircases defined in Section 2.2."
+        },
+        "dependencies": "The only import is Mathlib. The target uses the partition families, normal play and legal moves specified in Sections 2.1, 2.2, 2.3 and 3.",
+        "domains": "The staircase index is a positive natural number. All reachable positions consist of weakly decreasing positive row widths, allowing an empty list at the terminal position.",
+        "evidence": {
+          "audit_sha256": "752424741d17142c22e4348823a189e880739c65dbf9dc59100d9254decf7152",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cca6319242b82b9d3993825b36153fbdd1e52110862d1270a6bc58ad8535719b"
+        },
+        "nonvacuity": "Each positive index constructs a valid staircase. Indices two, one and seven enter the first, second and third branches respectively.",
+        "preparer": "site-publication-cdd1d38cd537df662fb79f547a8c303029a69570",
+        "reviewer": "site-review-TVZT3niUy-JQRymk0g1IirpwSZZI4WOdR3vBIJdhd30",
+        "source_sha256": "4dbb0714974debe3259311a957fb6bb6f9110d1c3c23f05a43311eeafec4507d",
+        "target_digest": "a1839d449a4c2587bdeb3f6e4a7dbe85691785647e91f56d56fec1f161093feb"
+      },
       "source": {
         "authors": [
           "Ina Bašić",
@@ -36,7 +60,7 @@
         "revision": "cdd1d38cd537df662fb79f547a8c303029a69570",
         "sha256": "4dbb0714974debe3259311a957fb6bb6f9110d1c3c23f05a43311eeafec4507d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1839d449a4c2587bdeb3f6e4a7dbe85691785647e91f56d56fec1f161093feb"
     }
   }
